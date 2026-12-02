@@ -43,12 +43,12 @@ and the five-year total, never year one alone.
 
 - Porkbun: 239 of 636
 - Dynadot: 419 of 828
-- Name.com: 204 of 601
+- Name.com: 207 of 601
 - gandi: 4 of 123
 
 ## Sources
 
-- Dynadot: https://www.dynadot.com/domain/price-list (read 2026-12-01)
-- gandi: https://www.gandi.net/en-US/domain/tld (read 2026-12-01)
-- Name.com: https://www.name.com/pricing (read 2026-12-01)
-- Porkbun: https://api.porkbun.com/api/json/v3/pricing/get (read 2026-12-01)
+- Dynadot: https://www.dynadot.com/domain/price-list (read 2026-12-02)
+- gandi: https://www.gandi.net/en-US/domain/tld (read 2026-12-02)
+- Name.com: https://www.name.com/pricing (read 2026-12-02)
+- Porkbun: https://api.porkbun.com/api/json/v3/pricing/get (read 2026-12-02)
