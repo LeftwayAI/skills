@@ -71,6 +71,9 @@ read-only and needs no key.
    For "how many .io domains are there" or "how big is .fm", the record's domains block gives one dated count
    with its source: a gTLD's own monthly report to ICANN, or DomainTools' count for a country code (for .gov,
    CISA's own list too). Quote its answer sentence with the month or date; no block means nobody publishes one.
+   For a gTLD the same block ranks it by size among every gTLD that reports to ICANN and lists the registrars
+   holding the most of its names, with each one's share, from that same report ("where are most .blog domains
+   registered").
 
 ## Rules for answering
 
