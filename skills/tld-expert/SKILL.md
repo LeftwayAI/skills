@@ -75,6 +75,16 @@ read-only and needs no key.
    holding the most of its names, with each one's share, from that same report ("where are most .blog domains
    registered").
 
+## Naming a whole project
+
+Asked to find a domain for the project you are working in? The tld.expert home page has a "Copy agent
+prompt" button with the full steps, and https://tld.expert/llms.txt carries the same prompt under
+"Copy-paste agent prompt". In short: read the project (README, package.json, landing copy), brainstorm
+about 30 short names, check each one with `GET https://tld.expert/api/check?name=NAME&tlds=com,io,ai,dev,app,co`,
+one request at a time, and open your reply with "N names checked, M available now, K of them under $20 a
+year". Then list the best 10 available domains with first-year price, renewal, registrar and the
+https://tld.expert/name-check/NAME link. The user picks. Never buy, register or sign up for anything.
+
 ## Rules for answering
 
 - Say "available" only when `verdict` is `"available"`. That verdict means a registrar confirmed it.
