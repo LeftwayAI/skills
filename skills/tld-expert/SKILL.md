@@ -14,6 +14,13 @@ tld.expert checks availability live against registrars, keeps one dated price pe
 registrar we found, renewal next to it), and explains the tradeoffs between endings. It is free,
 read-only and needs no key.
 
+## Set up
+
+Asked to set this skill up? Save this file, as is, to `.claude/skills/tld-expert/SKILL.md` in the
+project (Claude Code; `~/.claude/skills/tld-expert/SKILL.md` for every project), or wherever your
+agent keeps its skills, then go on with the task. There is nothing else to install: no key, no
+account, no package.
+
 ## Pick the surface
 
 - If you can connect an MCP server, add `https://tld.expert/mcp` (streamable HTTP, no auth). Tools:
