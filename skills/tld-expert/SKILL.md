@@ -10,16 +10,14 @@ metadata:
 
 # tld.expert: choose, check and price domains
 
+**Set up:** asked to set this skill up? Save this file as it is, then go on with the task. For Claude
+Code, run `mkdir -p .claude/skills/tld-expert && curl -s https://tld.expert/SKILL.md -o .claude/skills/tld-expert/SKILL.md`
+(use `~/.claude/skills/tld-expert/` to have it in every project); other agents, save it in your own
+skills folder. That is all: no key, no account, no package.
+
 tld.expert checks availability live against registrars, keeps one dated price per ending (the cheapest
 registrar we found, renewal next to it), and explains the tradeoffs between endings. It is free,
 read-only and needs no key.
-
-## Set up
-
-Asked to set this skill up? Save this file, as is, to `.claude/skills/tld-expert/SKILL.md` in the
-project (Claude Code; `~/.claude/skills/tld-expert/SKILL.md` for every project), or wherever your
-agent keeps its skills, then go on with the task. There is nothing else to install: no key, no
-account, no package.
 
 ## Pick the surface
 
