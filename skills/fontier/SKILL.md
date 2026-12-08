@@ -1,6 +1,6 @@
 ---
 name: fontier
-description: Use when building a web page, landing page, site, app or brand, to choose its fonts and check that each font's licence allows that exact use, with fontier.ai's free data on every open-licence font family (no key). Also use when asked which font to use or what pairs with one, for the best fonts for a resume, tattoo, logo, wedding, handwriting, an email or a reader with dyslexia, whether a font can set a logo you can trademark, for a free alternative to a paid font like Helvetica or Futura, or whether a font is free for commercial, web or app use.
+description: Use when building a web page, landing page, site, app or brand, to choose its fonts and check that each font's licence allows that exact use, with fontier.ai's free data on every open-licence font family (no key). Also use when asked which font to use or what pairs with one, for the best fonts for a resume, tattoo, logo, wedding, handwriting, an email, a reader with dyslexia or a product UI (and what to use instead of Inter), whether a font can set a logo you can trademark, for a free alternative to a paid font like Helvetica or Futura, or whether a font is free for commercial, web or app use.
 license: CC-BY-4.0
 metadata:
   homepage: https://fontier.ai
@@ -44,15 +44,17 @@ answer quotes the licence's own lines on logos and on trademarks, or says the li
    step that subsets or converts font files (to WOFF2, or to a smaller character set) also needs `modify`.
    A logo or wordmark also needs `logo`.
    If the use changes the pick and you can't tell, ask one question; for a site, assume `commercial,web`.
-   Asked for the best fonts for a resume, tattoo, logo, wedding, handwriting, email or dyslexia? Start from the
-   ranked list: `GET https://fontier.ai/api/uses/<resume|tattoo|logo|wedding|handwriting|email|dyslexia>` (MCP: `best_fonts_for_use`)
+   Asked for the best fonts for a resume, tattoo, logo, wedding, handwriting, email, dyslexia or an app's UI? Start
+   from the ranked list: `GET https://fontier.ai/api/uses/<resume|tattoo|logo|wedding|handwriting|email|dyslexia|ui>` (MCP: `best_fonts_for_use`)
    returns our picks with why, then the most used fonts of each style, each a plain yes for commercial use,
    measured for that use: characters per line at 11 pt for a resume, stroke at 1 cm capitals for a tattoo
    or an invitation, stroke at favicon size and how many top sites load it for a logo. The logo record also
    quotes every licence's logo and trademark lines. The email record says which email apps show a webfont
    and how far each font's text moves when the rest show Arial or Georgia, with the stack to paste; the
    dyslexia record quotes the reading studies (special dyslexia fonts read no better than Arial; more space
-   between letters helped) and gives each font's measured spacing and the CSS letter-spacing to add.
+   between letters helped) and gives each font's measured spacing and the CSS letter-spacing to add. The ui
+   record measures every free sans real sites load against Inter: tabular figures, slashed zero, how alike I
+   and l are, width and x-height against Inter (a drop-in keeps your layout), and how many sites already use it.
    Add `limit` for longer lists.
 2. **Find candidates that are a plain yes for that use.** Describe the mood or job in `q`:
    `GET https://fontier.ai/api/fonts?q=warm+editorial+serif&uses=commercial,web&limit=10`
@@ -96,6 +98,12 @@ answer quotes the licence's own lines on logos and on trademarks, or says the li
 - `"no"`: don't use it for that. Offer a font that is a yes.
 - `"unknown"`: its licence text matched no licence Fontier could verify. Never call it free. Pick
   another font, or tell the user to read the licence at `source` themselves.
+- `inLibrary: false`: a font from a download site that Fontier hasn't read (Coolvetica, Lemon Milk...). The
+  answer is always `"unknown"`, with `dafont.label`, the licence label DaFont shows ("Free for personal use",
+  "100% Free", "Demo"...), and DaFont's own line that the label is only an indication. Tell the user the
+  label, that the licence in the font's zip or the author's site decides, and offer an open font that is a yes.
+- `sameNameOnDaFont`: another font with the same name is on DaFont, often by another designer, under another
+  label. The answer is for the family at `url`; a copy downloaded from DaFont comes under its own readme.
 - Never infer one use from another: commercial yes does not mean web or app yes, and neither means `logo`.
 - For a logo, say who owns it and whether the licence speaks to registering it: quote `trademarkQuote`, or
   say the licence says nothing about trademarks.
@@ -125,6 +133,7 @@ advice: https://fontier.ai/specimen/satoshi"
 ## Limits
 
 - Open-licence families only. A paid font's licence comes from its foundry; Fontier can't answer for it.
+  For DaFont's most downloaded fonts, `check_font_license` gives DaFont's label, never a ruling.
 - Licences are rechecked on each data refresh; `checkedAt` on every answer says when.
 
 Fontier is made by [Leftway](https://leftway.ai/agents). Leftway's other tools and skills for agents are listed there.
