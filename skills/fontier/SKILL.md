@@ -70,7 +70,8 @@ answer quotes the licence's own lines on logos and on trademarks, or says the li
    (`signal: "named first in CSS"`). Hand-reviewed fonts also carry
    `pairings` with a reason on `GET https://fontier.ai/api/fonts/<slug>` (MCP: `get_font`).
    Asked for something like a paid font: `GET https://fontier.ai/api/fonts-like/<helvetica|futura|...>`
-   ranks open fonts by measured cap height, x-height, width and stem.
+   ranks open fonts by measured cap height, x-height, width and stem. `metricCompatible` lists any free font made to
+   the same character widths (Arimo for Helvetica): a drop-in whose text breaks lines in the same places.
 4. **Check every pick for the exact use**, even if search already filtered on it, so you can quote it:
    `GET https://fontier.ai/api/license?font=<slug>&use=<use>` (MCP: `check_font_license`; omit `use`
    for all of them). Read `answer`, `conditions`, `quote`, `license`, `source`, `licenseSha256` and `checkedAt`.
@@ -98,11 +99,16 @@ answer quotes the licence's own lines on logos and on trademarks, or says the li
 - `"no"`: don't use it for that. Offer a font that is a yes.
 - `"unknown"`: its licence text matched no licence Fontier could verify. Never call it free. Pick
   another font, or tell the user to read the licence at `source` themselves.
-- `inLibrary: false` with `paid: true`: a paid font Fontier has no copy of but whose licence it has quoted
-  (Canela, Söhne, Gilroy...). Each use reads the vendor's own licence line, so `"conditional"` means the user must
+- `inLibrary: false` with `paid: true`: a paid font outside the library whose licence Fontier has quoted
+  (Helvetica, Canela, Söhne...). Each use reads the vendor's own licence line, so `"conditional"` means the user must
   buy that licence from the vendor: list `conditions`, `price` and `buy`. Each use has its own licence line; never
-  read the desktop one as covering web or app. For a free font instead, offer `freeLookalikes` (chosen by style
-  tags, not measured).
+  read the desktop one as covering web or app. For a free font instead, offer `freeLookalikes`; `freeLookalikesBy`
+  says whether they were measured against a copy of the font or only chosen by style tags, and `metricCompatible`
+  names a same-width drop-in when there is one.
+- `sold: false`: a font its maker gives away under its own licence that no store sells a licence for (SF Pro,
+  New York). Each use quotes that licence; a `"no"` can't be bought out, so offer `freeLookalikes`.
+- `osCopies`: the font ships with macOS or Windows. That copy's licence covers displaying and printing on that
+  system (quoted in `osCopy`); it never makes the font free to host on a website or bundle in an app.
 - `inLibrary: false` with `dafont`: a font from a download site that Fontier hasn't read (Coolvetica, Lemon Milk...). The
   answer is always `"unknown"`, with `dafont.label`, the licence label DaFont shows ("Free for personal use",
   "100% Free", "Demo"...), and DaFont's own line that the label is only an indication. Tell the user the
