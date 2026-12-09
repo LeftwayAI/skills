@@ -98,7 +98,12 @@ answer quotes the licence's own lines on logos and on trademarks, or says the li
 - `"no"`: don't use it for that. Offer a font that is a yes.
 - `"unknown"`: its licence text matched no licence Fontier could verify. Never call it free. Pick
   another font, or tell the user to read the licence at `source` themselves.
-- `inLibrary: false`: a font from a download site that Fontier hasn't read (Coolvetica, Lemon Milk...). The
+- `inLibrary: false` with `paid: true`: a paid font Fontier has no copy of but whose licence it has quoted
+  (Canela, Söhne, Gilroy...). Each use reads the vendor's own licence line, so `"conditional"` means the user must
+  buy that licence from the vendor: list `conditions`, `price` and `buy`. Each use has its own licence line; never
+  read the desktop one as covering web or app. For a free font instead, offer `freeLookalikes` (chosen by style
+  tags, not measured).
+- `inLibrary: false` with `dafont`: a font from a download site that Fontier hasn't read (Coolvetica, Lemon Milk...). The
   answer is always `"unknown"`, with `dafont.label`, the licence label DaFont shows ("Free for personal use",
   "100% Free", "Demo"...), and DaFont's own line that the label is only an indication. Tell the user the
   label, that the licence in the font's zip or the author's site decides, and offer an open font that is a yes.
@@ -132,7 +137,8 @@ advice: https://fontier.ai/specimen/satoshi"
 
 ## Limits
 
-- Open-licence families only. A paid font's licence comes from its foundry; Fontier can't answer for it.
+- Open-licence families, plus a short list of searched paid fonts whose vendor licence Fontier quotes line by
+  line. For any other paid font, the licence comes from its foundry; Fontier can't answer for it.
   For DaFont's most downloaded fonts, `check_font_license` gives DaFont's label, never a ruling.
 - Licences are rechecked on each data refresh; `checkedAt` on every answer says when.
 
