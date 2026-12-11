@@ -41,14 +41,14 @@ and the five-year total, never year one alone.
 
 ## Renewal at or below year one, per registrar
 
-- Porkbun: 250 of 636
+- Porkbun: 251 of 637
 - Dynadot: 436 of 829
 - Name.com: 207 of 601
 - gandi: 4 of 122
 
 ## Sources
 
-- Dynadot: https://www.dynadot.com/domain/price-list (read 2026-12-10)
-- gandi: https://www.gandi.net/en-US/domain/tld (read 2026-12-10)
-- Name.com: https://www.name.com/pricing (read 2026-12-10)
-- Porkbun: https://api.porkbun.com/api/json/v3/pricing/get (read 2026-12-10)
+- Dynadot: https://www.dynadot.com/domain/price-list (read 2026-12-11)
+- gandi: https://www.gandi.net/en-US/domain/tld (read 2026-12-11)
+- Name.com: https://www.name.com/pricing (read 2026-12-11)
+- Porkbun: https://api.porkbun.com/api/json/v3/pricing/get (read 2026-12-11)
