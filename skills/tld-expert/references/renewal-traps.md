@@ -41,7 +41,7 @@ and the five-year total, never year one alone.
 
 ## Renewal at or below year one, per registrar
 
-- Porkbun: 251 of 637
+- Porkbun: 250 of 636
 - Dynadot: 436 of 829
 - Name.com: 207 of 601
 - gandi: 4 of 122
