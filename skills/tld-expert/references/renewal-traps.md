@@ -49,6 +49,6 @@ and the five-year total, never year one alone.
 ## Sources
 
 - Dynadot: https://www.dynadot.com/domain/price-list (read 2026-12-23)
-- gandi: https://www.gandi.net/en-US/domain/tld (read 2026-12-27)
-- Name.com: https://www.name.com/pricing (read 2026-12-27)
-- Porkbun: https://api.porkbun.com/api/json/v3/pricing/get (read 2026-12-27)
+- gandi: https://www.gandi.net/en-US/domain/tld (read 2026-12-28)
+- Name.com: https://www.name.com/pricing (read 2026-12-28)
+- Porkbun: https://api.porkbun.com/api/json/v3/pricing/get (read 2026-12-28)
