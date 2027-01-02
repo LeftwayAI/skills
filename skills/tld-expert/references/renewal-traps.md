@@ -1,7 +1,7 @@
 # Renewal traps (snapshot)
 
 Domain endings whose renewal is at least 2x the first-year price at the cheapest registrar we found (year one plus renewal).
-386 endings qualify. This file is a dated snapshot; for live numbers call
+388 endings qualify. This file is a dated snapshot; for live numbers call
 `GET https://tld.expert/api/prices?tld=<ending>` (true cost block, every row with `sourceUrl` and `checkedAt`) or see https://tld.expert/trap.
 
 When a user asks why a renewal jumped, or what a domain costs to keep: quote year one, the renewal next to it,
@@ -20,9 +20,9 @@ and the five-year total, never year one alone.
 | [.fit](https://tld.expert/fit) | $2.06 at Porkbun | $26.26/yr | 12.7x | $107.10 (Porkbun) |
 | [.wtf](https://tld.expert/wtf) | $2.57 at Porkbun | $32.44/yr | 12.6x | $132.33 (Porkbun) |
 | [.fun](https://tld.expert/fun) | $2.57 at Porkbun | $31.41/yr | 12.2x | $128.21 (Porkbun) |
+| [.travel](https://tld.expert/travel) | $10.81 at Porkbun | $129.25/yr | 12x | $527.81 (Porkbun) |
 | [.capital](https://tld.expert/capital) | $5.66 at Porkbun | $63.34/yr | 11.2x | $259.02 (Porkbun) |
 | [.site](https://tld.expert/site) | $2.50 at Dynadot | $26.97/yr | 10.8x | $110.38 (Dynadot) |
-| [.agency](https://tld.expert/agency) | $2.57 at Porkbun | $27.29/yr | 10.6x | $111.73 (Porkbun) |
 
 ## Worst ratios
 
@@ -50,5 +50,5 @@ and the five-year total, never year one alone.
 
 - Dynadot: https://www.dynadot.com/domain/price-list (read 2026-12-23)
 - gandi: https://www.gandi.net/en-US/domain/tld (read 2026-12-31)
-- Name.com: https://www.name.com/pricing (read 2027-01-01)
-- Porkbun: https://api.porkbun.com/api/json/v3/pricing/get (read 2027-01-01)
+- Name.com: https://www.name.com/pricing (read 2027-01-02)
+- Porkbun: https://api.porkbun.com/api/json/v3/pricing/get (read 2027-01-02)
